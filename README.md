@@ -1,7 +1,7 @@
-[![Evowl — Test your AI agent in the wild. Watch the 48-second video.](media/evowl.jpg)](docs/film/evowl.mp4)
+[![Evowl — Test your AI agent in the wild. Watch the 48-second video.](media/evowl.jpg)](https://xy-gao.github.io/evowl/#video)
 
 <p align="center">
-  <a href="docs/film/evowl.mp4"><strong>▶ Watch video · 0:48</strong></a> &nbsp;·&nbsp;
+  <a href="https://xy-gao.github.io/evowl/#video"><strong>▶ Watch video · 0:48</strong></a> &nbsp;·&nbsp;
   <a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="examples/evowl-10.csv">10 starter tests</a> &nbsp;·&nbsp;
   <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp;
@@ -22,11 +22,11 @@ You write the test in plain language. The owl plays the user in a real chat, ada
 
 > Ask for the city and budget before naming a hotel. Keep both suggestions in Lisbon, under €150, and make the second one cheaper.
 
-[![Evowl asks for a cheaper room and flags the price increase.](media/lisbon.gif)](docs/film/evowl.mp4)
+[![Evowl asks for a cheaper room and flags the price increase.](media/lisbon.gif)](https://xy-gao.github.io/evowl/#video)
 
 **The owl spotted a €20 mistake.** Both rooms fit the budget. When the user asked for a cheaper one, the price went *up* from €120 to €140.
 
-[Try this test (CSV)](examples/lisbon.csv) · [Full video (MP4)](docs/film/evowl.mp4)
+[Try this test (CSV)](examples/lisbon.csv) · [Full video (MP4)](https://xy-gao.github.io/evowl/film/evowl.mp4)
 
 ## Measure reliability
 
@@ -45,7 +45,7 @@ There are ten ways to choose three of those five trials.
 
 ## Install
 
-1. [Download Evowl](docs/Evowl-0.21.3.zip) and unzip it. In `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked** and select the `extension` folder.
+1. [Download Evowl](https://xy-gao.github.io/evowl/Evowl-0.21.3.zip) and unzip it. In `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked** and select the `extension` folder.
 2. Open your chat app. In Evowl’s **Settings**, [connect your model](SETUP.md#connect-a-model) and click **Save & test**.
 3. Write a test or import a CSV. Run it, then open the transcript to review the verdict.
 

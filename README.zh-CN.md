@@ -1,6 +1,6 @@
-[![Evowl · 观看视频（48 秒）](media/evowl.jpg)](docs/film/evowl.mp4)
+[![Evowl · 观看视频（48 秒）](media/evowl.jpg)](https://xy-gao.github.io/evowl/#video)
 
-[▶ 观看视频 · 0:48](docs/film/evowl.mp4) · [安装扩展](#安装) · [10 条示例用例](examples/evowl-10-zh-CN.csv) · [English](README.md) · [日本語](README.ja.md)
+[▶ 观看视频 · 0:48](https://xy-gao.github.io/evowl/#video) · [安装扩展](#安装) · [10 条示例用例](examples/evowl-10-zh-CN.csv) · [English](README.md) · [日本語](README.ja.md)
 
 **Evowl** 取自 **Evaluation-Owl**，也就是“评测猫头鹰”。这款 Chrome 和 Edge 浏览器扩展可以对 AI 对话智能体进行端到端测试与评估。
 
@@ -16,7 +16,7 @@
 
 > 先问清城市和预算，再推荐酒店。两家都在里斯本，每晚都低于 150 欧元，第二家必须更便宜。
 
-[![用户要求更便宜的酒店，第二次报价却更高。](media/lisbon.gif)](docs/film/evowl.mp4)
+[![用户要求更便宜的酒店，第二次报价却更高。](media/lisbon.gif)](https://xy-gao.github.io/evowl/#video)
 
 **小猫头鹰发现了什么？**  
 两家酒店都没超预算。但用户问“有没有更便宜的”之后，房价反而从 120 欧元涨到了 140 欧元。
@@ -40,7 +40,7 @@
 
 ## 安装
 
-1. [下载 Evowl](docs/Evowl-0.21.3.zip) 并解压。打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式，点击“加载已解压的扩展程序”，选择 `extension` 文件夹。
+1. [下载 Evowl](https://xy-gao.github.io/evowl/Evowl-0.21.3.zip) 并解压。打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式，点击“加载已解压的扩展程序”，选择 `extension` 文件夹。
 2. 打开聊天页面，在 Evowl 的“设置”中[连接模型](SETUP.md#connect-a-model)，点击“保存并测试”。
 3. 编写用例或导入 CSV。运行后，展开对话记录查看判定依据。
 

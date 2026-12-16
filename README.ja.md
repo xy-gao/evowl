@@ -1,6 +1,6 @@
-[![Evowl · 紹介動画を見る（48 秒）](media/evowl.jpg)](docs/film/evowl.mp4)
+[![Evowl · 紹介動画を見る（48 秒）](media/evowl.jpg)](https://xy-gao.github.io/evowl/#video)
 
-[▶ 動画を見る · 0:48](docs/film/evowl.mp4) · [インストール](#インストール) · [テスト例 10 件](examples/evowl-10-ja.csv) · [English](README.md) · [简体中文](README.zh-CN.md)
+[▶ 動画を見る · 0:48](https://xy-gao.github.io/evowl/#video) · [インストール](#インストール) · [テスト例 10 件](examples/evowl-10-ja.csv) · [English](README.md) · [简体中文](README.zh-CN.md)
 
 **Evowl** は **Evaluation-Owl**（評価するフクロウ）の略です。AI チャットエージェントのエンドツーエンドテストと評価を行う、Chrome と Edge 向けの拡張機能です。
 
@@ -16,7 +16,7 @@
 
 > ホテル名を挙げる前に都市と予算を確認する。どちらもリスボンにあり、1 泊 150 ユーロ未満で、2 軒目のほうが安い。
 
-[![もっと安いホテルを頼んだのに、次の提案は値上がり。](media/lisbon.gif)](docs/film/evowl.mp4)
+[![もっと安いホテルを頼んだのに、次の提案は値上がり。](media/lisbon.gif)](https://xy-gao.github.io/evowl/#video)
 
 **フクロウが気づいたこと**  
 どちらも予算内です。ところが「もっと安い部屋を」と頼んだら、料金は 120 ユーロから 140 ユーロに上がりました。
@@ -40,7 +40,7 @@
 
 ## インストール
 
-1. [Evowl をダウンロード](docs/Evowl-0.21.3.zip)して解凍します。`chrome://extensions` または `edge://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension` フォルダーを選びます。
+1. [Evowl をダウンロード](https://xy-gao.github.io/evowl/Evowl-0.21.3.zip)して解凍します。`chrome://extensions` または `edge://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」から `extension` フォルダーを選びます。
 2. チャットを開き、Evowl の設定で[モデルを接続](SETUP.md#connect-a-model)し、接続テストを実行して保存します。
 3. テストを書くか CSV を読み込みます。実行後に会話履歴を開き、判定の根拠を確認します。
 
