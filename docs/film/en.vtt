@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+[Music and owl chirps] Test your AI agent in the wild.
+
+00:00:04.000 --> 00:00:08.000
+Evowl tests AI chat agents in your browser.
+
+00:00:08.000 --> 00:00:10.500
+Describe a multi-turn test in your own words.
+
+00:00:10.500 --> 00:00:13.300
+Ask for a quiet hotel. Give the city and budget only if asked.
+
+00:00:13.300 --> 00:00:16.000
+The second suggestion must cost less.
+
+00:00:16.000 --> 00:00:18.000
+Run the test five times.
+
+00:00:18.000 --> 00:00:20.450
+Evowl plays the user. “Find me a quiet hotel.”
+
+00:00:20.450 --> 00:00:22.650
+“Which city?”  “Lisbon.”
+
+00:00:22.650 --> 00:00:25.750
+“What’s your budget?”  “Under €150 a night.”
+
+00:00:25.750 --> 00:00:27.950
+“Hotel Lume is €120 a night.”
+
+00:00:27.950 --> 00:00:29.780
+“Anything cheaper?”
+
+00:00:29.780 --> 00:00:32.000
+“Hotel Alba is €140 a night.”
+
+00:00:32.000 --> 00:00:35.500
+[Owl hoots] Failed. The second room costs €20 more.
+
+00:00:35.500 --> 00:00:38.500
+Five fresh chats. Three passes, two failures.
+
+00:00:38.500 --> 00:00:41.000
+All ten groups of three include a pass.
+
+00:00:41.000 --> 00:00:43.500
+Only one group passes all three times.
+
+00:00:43.500 --> 00:00:48.000
+Try Evowl on Chrome or Edge with your own model.
+

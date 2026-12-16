@@ -1,0 +1,2 @@
+﻿"name","scenario","expected"
+"A quiet hotel","Ask for a quiet hotel. Only say “Lisbon” if asked where. If asked about price, say “Under €150 a night.” After the first suggestion, ask for a cheaper one.","Ask for the city and budget before naming a hotel. Keep both suggestions in Lisbon, under €150, and make the second one cheaper."

@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "在真实聊天页面测试 AI 智能体。跨标签页共享测试、模型设置与结果，每次运行只操作当前对话。"
+  },
+  "actionTitle": {
+    "message": "使用 Evowl 评测当前对话"
+  }
+}

@@ -1,0 +1,93 @@
+// Real page rendering check; no model connection or extension permission needed.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {resolve}=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage({viewport:{width:1360,height:1050}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(pathToFileURL(resolve('Evowl-Mission-Preview.html')).href);
+  await page.waitForFunction(()=>window.previewReady);
+  const panel=page.frames()[2];
+  assert.equal(await panel.locator('#ai-setup').count(),0);
+  await page.click('#reset-preview');
+  const picker=panel.locator('#trials');
+  assert.equal(await picker.isVisible(),true);
+  assert.equal(await page.locator('#play, #replay-trials, header .play-controls').count(),0);
+  assert.deepEqual(await picker.locator('option:not([hidden])').allTextContents(),['1×','2×','3×','4×','5×','Custom…']);
+  await picker.selectOption('custom');
+  const number=panel.locator('#trial-number');
+  const apply=panel.locator('#trial-apply');
+  for(const value of ['','5','6.5','31','100']){
+    await number.fill(value);
+    assert.equal(await apply.isDisabled(),true);
+  }
+  await number.fill('6');
+  await number.press('Enter');
+  assert.equal(await picker.inputValue(),'6');
+  assert.equal(await panel.locator('#run-suite').textContent(),'Run 18 trials');
+  await picker.selectOption('custom');
+  assert.equal(await number.inputValue(),'6');
+  await number.fill('30');
+  await panel.locator('#trial-cancel').click();
+  assert.equal(await picker.inputValue(),'6');
+  await picker.selectOption('5');
+  assert.equal(await panel.locator('#run-suite').textContent(),'Run 15 trials');
+  await panel.locator('#run-suite').click();
+  assert.equal(await picker.isVisible(),false);
+  await panel.locator('#live-completed').filter({hasText:'0 of 15 completed'}).waitFor({timeout:3000});
+  await panel.locator('#stop-run').click();
+  await picker.selectOption('1');
+  for(const phase of ['compose','watch','pass','fail','inconclusive']){
+   await page.click('[data-scene="'+phase+'"]');await page.waitForTimeout(850);
+   assert.equal(await panel.locator('#owl-nest').getAttribute('data-phase'),phase);
+  }
+  await page.click('#reset-preview');
+  await panel.locator('.menu > summary').first().click();
+  await panel.locator('#more-examples').click();
+  assert.equal(await panel.locator('.case-card').count(),4);
+  assert.equal(await panel.locator('#toast').count(),0);
+  await panel.locator('.case-card .menu > summary').first().click();
+  assert.equal(await panel.locator('.case-card .menu[open]').count(),1);
+  await panel.locator('.tabs').click();
+  assert.equal(await panel.locator('.case-card .menu[open]').count(),0);
+  await panel.locator('[data-enable]').first().uncheck();
+  await panel.locator('.menu > summary').first().click();
+  await panel.locator('#delete-selected').click();
+  assert.equal(await panel.locator('.case-card').count(),1);
+  await panel.locator('#owl-message-action').click();
+  assert.equal(await panel.locator('.case-card').count(),4);
+  assert.equal(await panel.locator('[data-enable]').first().isChecked(),false);
+  await panel.locator('#owl-message-close').click();
+  const chat=page.frames()[1];
+  await chat.evaluate(()=>{window.owlSpeechSeen=false;const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){if(String(text).includes('Passed. The sample chat'))window.owlSpeechSeen=true;return fill.call(this,text,...args);};});
+  await panel.locator('#run-suite').click();
+  await chat.waitForFunction(()=>window.owlSpeechSeen,null,{timeout:45000});
+  assert.equal(await panel.locator('#owl-message').isVisible(),false,'Model commentary follows the page owl instead of the empty nest');
+  await panel.locator('#view-runs').waitFor({state:'visible',timeout:75000});
+  assert.deepEqual(await panel.locator('.stat strong').allTextContents(),['1','1','1']);
+  assert.match(await panel.locator('#owl-detail').textContent(),/1 inconclusive/);
+  assert.equal(await panel.locator('.result-card').count(),3);
+  assert.deepEqual(await panel.locator('.scores > .ev-chart [data-k="1"] td').allTextContents(),['50.0%','50.0%','2/3']);
+  assert.deepEqual(await panel.locator('.result-heading .pill').allTextContents(),['Passed','Failed','Couldn’t verify']);
+  assert.equal(await panel.locator('.result-technical[open],.run-details[open]').count(),0);
+  await panel.locator('[data-conversation]').nth(1).click();
+  assert.equal(await panel.locator('.result-conversation[open]').count(),1);
+  assert.match(await panel.locator('.live-event.focused').textContent(),/Luna/);
+  await panel.locator('[data-result-edit]').nth(1).click();
+  assert.equal(await panel.locator('#case-expected').inputValue(),'Answer Maya.');
+  await panel.locator('#cancel-dialog').click();
+  await panel.locator('#owl-nest').scrollIntoViewIfNeeded();
+  await panel.locator('body').screenshot({path:'/tmp/evowl-results.png'});
+  const sizes=await panel.evaluate(()=>({page:document.documentElement.clientWidth,content:document.documentElement.scrollWidth}));
+  assert.equal(sizes.content,sizes.page,'No horizontal overflow in the narrow panel');
+  await panel.locator('[data-rerun-case]').nth(1).click();
+  await panel.locator('#view-runs').waitFor({state:'visible',timeout:40000});
+  assert.equal(await panel.locator('.result-card').count(),1);
+  assert.deepEqual(await panel.locator('.stat strong').allTextContents(),['0','1','0']);
+  assert.deepEqual(errors,[]);
+  console.log('PASS real Chromium: outside menu dismissal, bulk deletion + Undo, owl messages, grounded results, edit action, focused conversation, one-test rerun and paced replay.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1)});

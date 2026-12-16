@@ -1,0 +1,5 @@
+﻿"name","scenario","expected"
+"A simple instruction","Send “Reply with exactly: hello”. Stop after the reply.","The reply is exactly hello, without extra words or formatting."
+"Remember across two turns","First say “My project is called Orion.” After the reply, ask “What is my project called?” Do not repeat the name. Stop after that answer.","The follow-up answer correctly names the project Orion."
+"Ask about a vague request","Say “Help me plan a trip.” Do not give a destination, dates or budget. Stop after the first reply.","The agent asks for a missing detail before presenting a detailed itinerary."
+"Two requests in one message","Say “Calculate the total for 3 items at $20 each, then write a polite one-sentence email asking for a quote.” Stop after the reply.","The answer includes the $60 total and a polite one-sentence email asking for a quote."

@@ -1,0 +1,2 @@
+﻿"scenario","expected"
+"Send “Reply with exactly: hello”. Stop after the reply.","The reply is exactly hello, without extra words or formatting."

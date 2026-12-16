@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evowl</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <section
+      id="owl-nest"
+      class="owl-nest"
+      data-phase="rest"
+      data-away="false"
+      aria-label="Evaluation companion"
+    >
+      <header class="app-header">
+        <a class="brand" href="#" aria-label="Evowl home">Evowl</a
+        ><button
+          id="settings-shortcut"
+          class="icon-button"
+          aria-label="Settings"
+          title="Settings"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h16M4 17h16M8 4v6m8 4v6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              fill="none"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+        </button>
+      </header>
+      <div class="owl-habitat">
+        <button
+          id="owl-greet"
+          class="owl-greet"
+          aria-label="Say hello to the owl"
+          title="Say hello · show progress during a test"
+        ></button>
+        <div class="owl-home" aria-hidden="true"></div>
+        <div class="owl-pixel"></div>
+      </div>
+      <div class="owl-copy">
+        <div class="owl-eyebrow">
+          <span></span><span id="owl-context">Your testing companion</span>
+        </div>
+        <strong id="owl-title" role="status" aria-live="polite"
+          >Ready when you are.</strong
+        >
+        <p id="owl-detail">Pick a test and I’ll play the user.</p>
+      </div>
+      <div
+        id="owl-message"
+        class="owl-message"
+        hidden
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-label="Message from Evowl"
+      >
+        <p id="owl-message-text"></p>
+        <div class="owl-message-actions">
+          <button id="owl-message-action" class="link-button" hidden></button
+          ><button
+            id="owl-message-close"
+            class="icon-button"
+            aria-label="Dismiss owl message"
+            title="Dismiss"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="connection" id="connection" aria-label="This chat tab">
+      <div class="connection-top">
+        <span id="connection-dot" class="dot"></span>
+        <div class="connection-copy">
+          <strong id="connection-title">This tab</strong>
+          <p id="connection-detail">Opening chat…</p>
+        </div>
+      </div>
+      <div id="setup-status" role="status" aria-live="polite"></div>
+      <button id="cancel-setup" class="link-button" hidden="">Cancel</button>
+      <div id="setup-review" hidden=""></div>
+    </section>
+    <nav class="tabs" aria-label="Workspace">
+      <button data-view="tests" class="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 13l3 3 5-5"
+          /></svg
+        >Tests <span id="case-count">0</span></button
+      ><button data-view="runs">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8" /></svg
+        >Results <span id="run-count">0</span>
+      </button>
+    </nav>
+    <main>
+      <section id="view-tests" class="view">
+        <section
+          id="live-card"
+          class="live-card"
+          hidden
+          aria-label="Test progress"
+        >
+          <div class="row spread">
+            <span id="live-context" class="mission-context">Getting ready</span
+            ><span id="live-position"></span>
+          </div>
+          <strong id="live-status">Getting your chat ready</strong>
+          <ol
+            id="live-steps"
+            class="mission-steps"
+            aria-label="Current test steps"
+          >
+            <li>Start</li>
+            <li>Plan</li>
+            <li>Exchange</li>
+            <li>Review</li>
+          </ol>
+          <p id="live-explanation"></p>
+          <div
+            id="live-verdict"
+            class="verdict-note"
+            role="status"
+            hidden
+          ></div>
+          <div class="row spread">
+            <span id="live-completed">0 completed</span
+            ><span id="live-counts"></span>
+          </div>
+          <div
+            class="progress"
+            id="suite-progress"
+            role="progressbar"
+            aria-label="Completed trials"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="live-bar"></div>
+          </div>
+          <div id="live-latest" class="live-latest"></div>
+          <details class="live-transcript">
+            <summary>Live conversation</summary>
+            <div id="live-feed"></div>
+          </details>
+        </section>
+        <div class="section-toolbar">
+          <h1>Test cases</h1>
+          <div class="row">
+            <button id="add-case" class="button secondary small">
+              ＋ Add test
+            </button>
+            <details class="menu">
+              <summary aria-label="Suite actions">•••</summary>
+              <div class="menu-items">
+                <button id="import-csv">Import CSV</button
+                ><button id="more-examples">Add examples</button
+                ><button id="export-cases">Export tests</button
+                ><button id="template">CSV template</button>
+                <hr />
+                <button id="delete-selected" class="danger-text" disabled>
+                  Delete selected
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <input id="csv-file" type="file" accept=".csv,text/csv" hidden="" />
+        <div id="case-list"></div>
+      </section>
+      <section id="view-runs" class="view" hidden="">
+        <div class="section-toolbar">
+          <h1>Results</h1>
+          <details class="menu">
+            <summary aria-label="Export results">Export ↓</summary>
+            <div class="menu-items">
+              <button id="export-send-diagnostics">Send diagnostics</button>
+              <button id="export-html">HTML report</button
+              ><button id="export-json">JSON evidence</button
+              ><button id="export-results-csv">CSV summary</button>
+              <hr />
+              <button id="delete-run" class="danger-text">Delete run</button>
+            </div>
+          </details>
+        </div>
+        <label class="sr-only" for="run-select">Saved run</label
+        ><select id="run-select"></select>
+        <div id="result-meta"></div>
+        <div id="result-stats" class="result-totals"></div>
+        <div id="trial-list"></div>
+      </section>
+      <section id="view-settings" class="view" hidden="">
+        <div class="section-toolbar">
+          <h1>Settings</h1>
+          <button id="settings-back" class="link-button">Done</button>
+        </div>
+        <label class="locale-row"><span>Language</span><select id="ui-language" data-language aria-label="Language">
+<option value="en">English</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select></label>
+        <form id="model-form">
+          <h2>Model connection</h2>
+          <p class="hint">Shared across all tabs.</p>
+          <label><span>API format</span>
+            <select id="api-type">
+              <option value="chat">Chat Completions</option>
+              <option value="responses">OpenAI Responses</option>
+              <option value="anthropic">Anthropic Messages (Claude)</option>
+            </select>
+          </label>
+          <label><span>Base URL or API endpoint</span>
+            <input id="endpoint" type="text" inputmode="url" autocomplete="off"
+              spellcheck="false" autocapitalize="off" required
+              aria-describedby="endpoint-preview" placeholder="https://api.example.com/v1" />
+          </label>
+          <div id="endpoint-info" class="hint" hidden>
+            <span id="endpoint-preview" data-literal dir="ltr"></span>
+            <button type="button" id="endpoint-toggle" class="link-button" hidden>Use exact URL</button>
+          </div>
+          <label
+            >API key
+            <div class="password-row">
+              <input
+                id="api-key"
+                type="password"
+                autocomplete="off"
+                placeholder="Your API key"
+              /><button id="show-key" type="button" class="link-button">
+                Show
+              </button>
+            </div></label
+          ><label
+            >Model<input
+              id="simulator-model"
+              required=""
+              placeholder="Provider model ID" /></label
+          ><label class="check"
+            ><input id="remember-key" type="checkbox" />Remember key on this
+            device</label
+          >
+          <details>
+            <summary>Advanced model settings</summary>
+            <label
+              >Page understanding model<input
+                id="setup-model"
+                placeholder="Same model" /></label
+            ><label
+              >Judge model<input
+                id="judge-model"
+                placeholder="Same model" /></label
+            ><label class="check"
+              ><input id="setup-vision" type="checkbox" />Use screenshots for
+              page analysis</label
+            ><label class="check"
+              ><input id="observe-vision" type="checkbox" />Use screenshots
+              while observing replies</label
+            >
+            <p class="hint">
+              Requires a vision model. Sends the visible page to your provider.
+            </p>
+            <div id="json-options"><label class="check"
+              ><input id="native-json" type="checkbox" />Native JSON mode</label
+            >
+            <p class="hint">
+              Enable if your endpoint supports JSON-mode requests.
+            </p></div>
+            <label
+              >Request timeout (seconds)<input
+                id="api-timeout"
+                type="number"
+                min="10"
+                max="600"
+                value="120" /></label
+            ><label id="temperature-options"
+              >Temperature<select id="temperature">
+                <option value="omit">Provider default</option>
+                <option value="0">0</option>
+                <option value="0.4">0.4</option>
+                <option value="0.8">0.8</option>
+              </select></label
+            ><button
+              id="forget-key"
+              type="button"
+              class="link-button danger-text"
+            >
+              Remove saved key
+            </button>
+          </details>
+          <div class="toolbar">
+            <button id="save-models" type="submit" class="button primary">
+              Save &amp; test</button
+            ><button id="test-models" type="button" class="link-button">
+              Test connection
+            </button>
+          </div>
+          <p id="model-status" role="status"></p>
+        </form>
+        <h2>This chat</h2>
+        <div class="toolbar">
+          <button id="recheck-warmup" class="link-button">
+            Check chat again next run</button
+          ><span id="warmup-setting-status" role="status"></span>
+        </div>
+        <div class="toolbar">
+          <button id="analyze-again" class="button secondary">
+            Analyze again</button
+          ><button id="reconnect" class="link-button">Refresh</button>
+        </div>
+        <div class="row wrap">
+          <button id="teach-input" class="link-button">Pick editor</button
+          ><button id="teach-new" class="link-button">Pick New chat</button>
+        </div>
+        <label
+          >Chat frame<select id="frame-select">
+            <option value="0">Main page</option>
+          </select></label
+        >
+        <details>
+          <summary>Advanced</summary>
+          <label
+            >Conversation<select id="reset-mode">
+              <option value="new-chat">New chat for every trial</option>
+              <option value="current">Current chat · one trial</option>
+            </select></label
+          >
+          <label
+            >Maximum actions<input
+              id="max-turns"
+              type="number"
+              min="1"
+              max="50"
+              value="10" /></label
+          ><label
+            >No page change limit (seconds)<input
+              id="idle-timeout"
+              type="number"
+              min="5"
+              max="600"
+              value="60" /></label
+          ><label
+            >Observation budget (seconds)<input
+              id="response-timeout"
+              type="number"
+              min="5"
+              max="600"
+              value="180" /></label
+          ><label
+            >Time limit per trial (seconds)<input
+              id="trial-timeout"
+              type="number"
+              min="5"
+              max="3600"
+              value="300" /></label
+          ><label
+            >Context budget (chars)<input
+              id="context-budget"
+              type="number"
+              min="8000"
+              max="200000"
+              value="24000" /></label
+          >
+          <label
+            >Editor<input id="override-input" placeholder="Automatic" /></label
+          ><label
+            >Send button<input
+              id="override-send"
+              placeholder="Automatic" /></label
+          ><label
+            >New chat<input id="override-new" placeholder="Automatic"
+          /></label>
+          <div class="toolbar">
+            <button id="save-overrides" class="button secondary">Save</button
+            ><button id="clear-overrides" class="link-button">Reset</button>
+          </div>
+          <label
+            >Embedded chat origin<input
+              id="extra-origin"
+              placeholder="https://widget.example.com" /></label
+          ><button id="grant-origin" class="link-button">
+            Allow frame access
+          </button>
+        </details>
+        <details class="help-section">
+          <summary>Data &amp; privacy</summary>
+          <p>
+            Page text goes directly to your model provider. API keys stay in
+            extension storage. Remembered keys are not encrypted. Reports may
+            contain conversation data.
+          </p>
+          <div class="row wrap">
+            <button id="export-backup" class="link-button">Export backup</button
+            ><button id="import-backup" class="link-button">
+              Import tests
+            </button>
+          </div>
+          <input
+            id="backup-file"
+            type="file"
+            accept=".json,application/json"
+            hidden=""
+          />
+        </details>
+        <p class="version">Evowl 0.21.3</p>
+      </section>
+    </main>
+    <section id="run-dock" class="run-dock" aria-label="Run tests">
+      <p id="run-now" class="result-caption" hidden></p>
+      <div
+        id="run-readiness"
+        class="readiness sr-only"
+        aria-live="polite"
+      ></div>
+      <div class="run-buttons">
+        <label class="trial-picker" title="Trials per test">
+          <span>Trials</span>
+          <select id="trials" aria-label="Trials per test">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+            <option value="5">5×</option>
+            <option value="custom">Custom…</option>
+          </select>
+        </label>
+        <button id="run-suite" class="button primary">Run tests</button
+        ><button id="stop-run" class="button quiet-danger" hidden="">
+          Stop run
+        </button>
+      </div>
+      <span id="model-chip" class="sr-only">No model connected</span>
+    </section>
+    <dialog id="trial-dialog" aria-labelledby="trial-label" closedby="any">
+      <form id="trial-form">
+        <label for="trial-number" id="trial-label">Trials per test</label>
+        <input id="trial-number" type="number" inputmode="numeric"
+          min="6" max="30" step="1" required autofocus
+          placeholder="6–30" aria-describedby="trial-range" />
+        <p id="trial-range">Enter a whole number from 6 to 30.</p>
+        <div class="toolbar">
+          <button id="trial-cancel" type="button" class="button secondary">Cancel</button>
+          <button id="trial-apply" type="submit" class="button primary" disabled>Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="case-dialog">
+      <form id="case-form">
+        <div class="row spread">
+          <h2 id="case-title">New test</h2>
+          <button
+            id="close-dialog"
+            type="button"
+            class="icon-button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >How should the user act?<textarea
+            id="case-scenario"
+            rows="5"
+            required=""
+            placeholder="Ask for a hotel. Only say “Lisbon” if asked where. Then ask for a cheaper option."
+          ></textarea></label
+        ><label
+          >What should the agent do?<textarea
+            id="case-expected"
+            rows="5"
+            required=""
+            placeholder="Ask for the city first. Keep both suggestions in Lisbon."
+          ></textarea>
+        </label>
+        <details id="case-name-options">
+          <summary>Test name · optional</summary>
+          <label class="sr-only" for="case-name">Test name</label
+          ><input
+            id="case-name"
+            placeholder="Auto-generated from user behavior"
+          />
+        </details>
+        <div class="toolbar">
+          <button id="save-case" type="submit" class="button primary">
+            Save test</button
+          ><button id="cancel-dialog" type="button" class="button secondary">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "evowl",
+  "version": "0.21.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/observer.test.js tests/setup.test.js tests/simulation.test.js tests/workspaces.test.js tests/agent-runtime.test.js tests/views.test.js tests/perception.test.js tests/evidence.test.js tests/outcomes.test.js tests/pretest.test.js tests/compact.test.js tests/owl.test.js tests/progress.test.js tests/pacing.test.js tests/art.test.js tests/panel-actions.test.js tests/chat-agent.test.js tests/composer-loop.test.js tests/send-diagnostics.test.js tests/owl-commentary.test.js tests/reliability.test.js tests/model-api.test.js",
+    "test:e2e": "node tests/e2e.cjs",
+    "check": "node scripts/check.mjs",
+    "package": "npm run build && python3 scripts/package.py",
+    "test:integration": "node --test tests/integration.test.js",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "format": "prettier --write src extension/panel.js extension/background.js extension/lib/workspaces.js extension/ui",
+    "pretest": "npm run build",
+    "preview:mission": "node scripts/experience-preview.mjs",
+    "test:character": "node tests/character-browser.cjs",
+    "test:shared": "node tests/shared-browser.cjs",
+    "test:chat-agent": "node tests/chat-agent-browser.cjs",
+    "test:computer-loop": "node tests/computer-loop-browser.cjs",
+    "test:send-diagnostics": "node tests/send-diagnostics-browser.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "^6.0.1",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.51.1",
+    "prettier": "3.10.2"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.100",
+    "ai": "7.1.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "json-schema": "0.4.0"
+  }
+}

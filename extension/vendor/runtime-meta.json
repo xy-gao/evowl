@@ -1,0 +1,9 @@
+{
+  "engine": "7.1.1",
+  "sources": {
+    "src/agent-runtime.js": "83c8a332ea50220812d7f5522ccbb966d238f0d25b8764f5416f1a76b4f0be7a",
+    "src/agent-contracts.js": "fcf270f4e5f27dacaa82c3c7e177c2d2e35aa6ce2e8ea3a229d59aa858a51057",
+    "src/model-transport.js": "f0d93f365813ca8fdf6d95a1c527da9dc576c9c23cba2b567117a3c360878948"
+  },
+  "bundle": "2e23890f491176cedc1e8feaf23fb30da86deaaa7484c7939cb378effa0986d9"
+}

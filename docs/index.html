@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evowl • Test your AI agent in the wild</title>
+<meta name="description" content="Write multi-turn tests in plain language. Evowl plays the user in your chat app and checks the replies. A browser extension for Chrome and Edge.">
+<meta property="og:title" content="Evowl • Test your AI agent in the wild">
+<meta property="og:description" content="Write a conversation test in plain language. Check how reliably your agent responds with pass@k and pass^k.">
+<meta property="og:image" content="film/cover.jpg">
+<meta name="theme-color" content="#94e6fb">
+<link rel="icon" href="art/owl.png"><link rel="preload" href="art/valley.png" as="image">
+<link rel="stylesheet" href="style.css"><script src="repo.js" defer></script><script src="language.js" defer></script><script src="translations.js" defer></script><script src="scoring.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.2 5.1 1.3 7-6.3-3.3-6.3 3.3 1.3-7-5.2-5.1 7.1-1Z" fill="#ffda69" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M3.25 6.9A10.1 10.1 0 0 1 21 7.5H12L7.8 14.3Z" fill="#f95c48"/><path d="M3.25 6.9 8 15h6.9l-4.1 7A10.15 10.15 0 0 1 3.25 6.9" fill="#54be76"/><path d="M21 7.5A10.15 10.15 0 0 1 10.8 22l5-8.3L12 7.5Z" fill="#ffce41"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="1.4" fill="#4488f8"/></symbol>
+</defs></svg>
+<main>
+<section class="sky" id="home">
+<div class="land">
+<svg class="trail" viewBox="0 0 320 120" aria-hidden="true"><path d="M3 96 Q54 98 100 45 C154 -14 188 67 139 68 C79 70 147 -27 240 41 Q275 70 314 48" fill="none" stroke="#215851" stroke-width="2.4" opacity=".57" stroke-linecap="round" stroke-dasharray="6 10"/></svg>
+<button type="button" id="bird" aria-label="Say hello to Evowl"><span class="sprite"></span><span class="fly" aria-hidden="true"><img src="art/owl-flight-panel-2x.png" alt="" width="1664" height="208"></span><span id="hoot" role="status"></span></button><i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i>
+</div>
+<header><a class="logo" href="#home"><img width="47" height="47" src="art/owl.png" alt="">Evowl</a>
+<nav aria-label="Main"><a href="#write">Write a test</a><a href="play.html">Demo</a><a href="#scores">Metrics</a></nav><select aria-label="Language" data-language><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select>
+<a class="pill source" aria-label="Source code" data-repo download href="Evowl-source.zip"><svg><use href="#code"/></svg><span>Source code</span></a></header>
+<div class="intro">
+<h1>Test your AI agent<br><em>in the wild.</em></h1>
+<p>Describe a user and what you expect in plain language. Evowl takes the conversation from there and checks your agent’s replies.</p>
+<div class="actions"><a class="pill fill" href="Evowl-0.21.3.zip" download data-get><svg><use href="#browser"/></svg>Download for Chrome</a><a class="pill plain" id="watch" href="film/evowl.mp4" aria-haspopup="dialog" aria-controls="cinema"><svg aria-hidden="true"><use href="#play"/></svg>Watch video</a></div>
+<div class="meta">Also works in Edge <b>·</b> Free extension <b>·</b> Bring your own model</div>
+</div></section>
+<section id="write" class="section">
+<div class="prose"><div class="label">Multi-turn tests in plain language</div>
+<h2>Write the story.<br><em>Let Evowl talk.</em></h2>
+<p>Tell Evowl what to say first, what to hold back until asked, and when to change course. It reads each reply and decides what to say next.</p>
+<p>Then describe what a good answer looks like. Evowl checks the conversation against your expectations.</p>
+<div class="choose" role="group" aria-label="Try an example">
+<button data-example="0">Wait for a follow-up question</button>
+<button data-example="1">Change a detail mid-chat</button>
+<button data-example="2">Remember two constraints</button>
+<button data-example="3">Check an exact reply</button>
+</div>
+</div>
+<form class="casebox" id="builder">
+<div class="bar"><span class="sprite mini" aria-hidden="true"></span><span id="sample-name">New test</span></div>
+<div class="inside">
+<label for="scenario">How should the user act?</label>
+<textarea id="scenario" required rows="4" maxlength="5000"></textarea>
+<label for="expected">What should the agent do?</label>
+<textarea id="expected" required rows="3" maxlength="5000"></textarea>
+<div class="actions"><button type="submit" class="pill fill">Download test CSV</button><button type="button" id="reset-example" class="under">Reset example</button></div>
+<p id="save-note" role="status">Edit either field, then import the CSV into Evowl.</p>
+</div></form>
+</section>
+<section id="scores">
+<div class="section">
+<div class="prose"><div class="label">Reliability over repeated trials</div>
+<h2>Once is good.<br><em>How about every time?</em></h2>
+<p>Run the same test in fresh chats. Evowl measures both the chance of getting it right at least once (pass@k) and the chance of getting it right every time (pass^k).</p>
+<p>At k = 1, both scores equal the pass rate. Run a test five times to compare k = 1 through 5 in one chart.</p>
+<details><summary>How Evowl scores tests</summary>
+<p>Each row looks at all ways to pick k conclusive trials per test. Both scores give equal weight to every test with enough trials. Check the test count when comparing rows.</p>
+<p>Inconclusive trials and warm-ups never count as passes or failures. Fresh chats may share memory. Use independent trials under the same conditions for a fair comparison.</p>
+<a href="https://arxiv.org/abs/2406.12045" class="under" target="_blank" rel="noopener">τ-bench ↗</a> · <a href="https://arxiv.org/abs/2107.03374" class="under" target="_blank" rel="noopener">HumanEval ↗</a>
+</details></div>
+<div class="casebox"><div class="bar"><span class="sprite mini" aria-hidden="true"></span>Try the math</div>
+<div class="inside"><strong>Five trial results</strong>
+<div id="trials"></div><p class="edit-hint">Tap a trial to switch between pass and fail.</p>
+<div id="measures" aria-live="polite"></div>
+<p class="math-note" id="math-note"></p>
+</div></div></div></section>
+<section id="demo" class="section">
+<div class="prose"><div class="label">The three-chat challenge</div><h2>Can you catch <br>the mistake?</h2>
+<p>Now try judging a sample chat. Did the agent meet the expectation? Compare your call with Evowl’s.</p>
+<div class="choose" aria-label="Choose a sample test">
+<button data-case="0">A change of plans</button><button data-case="1">Missing details</button><button data-case="2">An interrupted reply</button></div>
+<a class="under" href="evowl-10.csv" download>Get 10 tests for your own agent (CSV)</a></div>
+<div class="casebox">
+<div class="bar"><span class="mini sprite"></span>Evowl <span class="counter"></span></div>
+<div class="inside"><h3 id="expect"></h3><div class="chat"></div>
+<div id="vote"><p>Did the agent meet the expectation?</p><div class="choices"><button>Passed</button><button>Failed</button><button>Can’t tell</button></div></div>
+<div id="answer" hidden role="status"><strong></strong><p></p><div class="next"><button id="next"></button><button id="share">Copy challenge link</button></div><a href="Evowl-source.zip" download data-repo class="under" id="save-test">Get the source code</a></div></div>
+</div>
+</section>
+<section class="install" id="install"><div class="section">
+<div class="prose"><div class="label">Chrome &amp; Edge · v0.21.3</div><h2>Try it on <br>your own chat.</h2>
+<a class="pill fill" href="Evowl-0.21.3.zip" download data-get><svg><use href="#browser"/></svg>Download extension</a>
+<div class="meta"><a class="under" href="SHA256SUMS.txt">Verify the ZIP</a> <b>·</b> Manual install</div></div>
+<ol><li><h3>Load the extension</h3>Unzip the download. Open <button class="copy">chrome://extensions</button> or <button class="copy">edge://extensions</button>, enable Developer mode, choose <strong>Load unpacked</strong> and select the <strong>extension</strong> folder.</li>
+<li><h3>Connect a model</h3>Choose Chat Completions, OpenAI Responses or Anthropic Messages. Paste a base URL or full endpoint, check the address, then enter your key and model ID. Save and test the connection. Model usage may cost money.</li>
+<li><h3>Give the owl a job</h3>Use your <a href="#write" class="under">own test</a> or import the <a class="under" href="evowl-10.csv" download>starter tests</a>. Run them in a test chat. Review the verdict, the reason and the conversation.</li></ol>
+</div></section>
+</main>
+<footer><a class="logo" href="#home"><img width="43" height="43" src="art/owl.png" alt="">Evowl</a><a href="#write">Write a test</a><a href="#scores">Metrics</a><a href="play.html">Demo</a><a href="#demo">Challenge</a><a href="evowl-10.csv" download>Test pack</a><a href="#install">Install</a><a data-repo download href="Evowl-source.zip">Source code</a></footer>
+<dialog id="install-dialog"><form method="dialog"><button aria-label="Close" class="close">×</button></form><div class="label">Manual install</div><h2>Once it’s downloaded…</h2><p>Unzip the file, then open your browser’s extensions page. Click an address to copy it.</p><div class="addresses"><button class="copy">chrome://extensions</button><button class="copy">edge://extensions</button></div><p>Turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong> and select the extracted <strong>extension</strong> folder.</p><a href="#install" class="pill fill" id="guide">See setup steps</a></dialog>
+<dialog id="cinema" aria-labelledby="film-title">
+  <div class="film-bar">
+    <img src="art/owl.png" alt="" width="36" height="36">
+    <strong id="film-title">Evowl</strong><span data-literal>0:48</span>
+    <form method="dialog"><button class="dismiss" aria-label="Close" autofocus>×</button></form>
+  </div>
+  <video controls playsinline preload="none" data-src="film/evowl.mp4" aria-label="Evowl video">
+    <track kind="captions" srclang="en" label="English" src="film/en.vtt">
+    <track kind="subtitles" srclang="zh-CN" label="简体中文" src="film/zh-CN.vtt">
+    <track kind="subtitles" srclang="ja" label="日本語" src="film/ja.vtt">
+  </video>
+  <div class="film-links"><a href="play.html">Try the interactive demo</a><a download="Evowl.mp4" href="film/evowl.mp4">Download MP4</a></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

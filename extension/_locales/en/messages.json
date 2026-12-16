@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Test web chat agents with shared tests, model settings and results, while each run stays tied to its chat."
+  },
+  "actionTitle": {
+    "message": "Evaluate this chat with Evowl"
+  }
+}

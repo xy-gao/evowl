@@ -1,0 +1,17 @@
+node_modules/
+artifacts/
+.env*
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Evowl-Mission-Preview.html
+PREVIEW.html
+dist/
+*.pem
+*.key
+evowl-send-diagnostics*.json
+evowl-results*.json
+
+Evowl-Web-Preview.html
+node_modules
